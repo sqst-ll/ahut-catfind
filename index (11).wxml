@@ -1,0 +1,13 @@
+<view class="page">
+  <view class="row brand-row"><view class="brand"><view class="brand-mark">喵</view><text>安工大猫咪社区</text></view><text class="demo-label">本机演示</text></view>
+  <view class="community-hero"><view class="eyebrow">CAMPUS CAT CLUB</view><view class="hero-title">今天，你遇见谁了？</view><view class="body-copy">一张照片，一段趣事。<view>把校园里的猫故事，分享给同样喜欢它们的人。</view></view><button class="hero-link" bindtap="write">分享一次相遇 ＋</button></view>
+  <view class="filters"><button wx:for="{{campuses}}" wx:key="*this" class="chip {{campus === item ? 'active' : ''}}" data-name="{{item}}" bindtap="selectCampus">{{item}}</button></view>
+  <view class="section-head"><text class="section-title">广场新鲜事</text><button class="switch-link" bindtap="toggleUnknown">{{unknownOnly ? '● 只看待辨认' : '○ 只看待辨认'}}</button></view>
+  <view class="muted">公开帖子集中在这里，私密记录留在自己的空间。</view>
+  <view wx:if="{{!posts.length}}" class="empty" style="margin-top: 24rpx"><view>这个分类还没有新故事</view><button class="secondary full" bindtap="write">写下你的第一次相遇</button></view>
+  <view wx:for="{{posts}}" wx:key="id" class="post-card">
+    <view class="row"><button class="author-button" data-user="{{item.author.id}}" bindtap="openSpace"><text class="author-avatar">{{item.author.initial}}</text><view><view class="comment-author">{{item.author.name}}</view><view class="timeline-time">{{item.displayTime}}</view></view></button><text class="tag">{{item.isDemo ? '演示帖子' : '公开 · 本机演示'}}</text></view>
+    <view class="post-click" data-id="{{item.id}}" bindtap="openPost" aria-role="button" aria-label="查看{{item.author.name}}的帖子"><view class="post-text">{{item.note}}</view><image wx:if="{{item.photo}}" class="post-photo" src="{{item.photo}}" mode="aspectFill" /><view wx:if="{{item.isDemo}}" class="post-illustration {{item.cat.tint}}"><image class="portrait-image" src="/assets/cats/{{item.cat.icon}}.jpg" mode="aspectFill" /><view><view class="cat-name">{{item.knownCat ? item.cat.name : '这位猫朋友叫什么？'}}</view><view class="muted">插画示例 · 校园偶遇</view></view></view><view class="post-cat-tag"># {{item.cat.name}}</view><view class="post-footer"><text>{{item.campus || '校区未填写'}}{{item.area ? ' · ' + item.area : ''}}</text><text>♡ {{item.likeCount}}　讨论 {{item.replyCount}} ↗</text></view></view>
+  </view>
+  <view class="footnote">社区为本机前端演示，尚未连接真实用户或云端。</view>
+</view>

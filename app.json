@@ -1,0 +1,14 @@
+{
+  "pages": ["pages/feed/index", "pages/cats/index", "pages/encounters/index", "pages/profile/index", "pages/detail/index", "pages/post/index", "pages/space/index", "pages/feedback/index", "pages/suggestion/index", "pages/map/index"],
+  "window": { "navigationBarTitleText": "安工大猫咪社区", "navigationBarBackgroundColor": "#f8f7f2", "navigationBarTextStyle": "black", "backgroundColor": "#f8f7f2" },
+  "tabBar": {
+    "color": "#777e72", "selectedColor": "#344d38", "backgroundColor": "#ffffff", "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/feed/index", "text": "猫咪广场" },
+      { "pagePath": "pages/cats/index", "text": "猫咪图鉴" },
+      { "pagePath": "pages/encounters/index", "text": "发帖记录" },
+      { "pagePath": "pages/profile/index", "text": "我的空间" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

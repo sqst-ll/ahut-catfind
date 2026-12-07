@@ -1,0 +1,29 @@
+<view class="page">
+  <view wx:if="{{!cat}}" class="empty"><view>没有找到这只猫咪</view><button class="primary full" bindtap="back">回到猫咪图鉴</button></view>
+  <view wx:if="{{cat}}">
+    <view class="detail-cover {{cat.tint}}"><view class="eyebrow">A CAT, A LITTLE STORY</view><image class="detail-avatar" src="/assets/cats/{{cat.icon}}.jpg" mode="aspectFill" /><view class="heading">{{cat.name}}</view><view class="muted">{{cat.alias}}</view><view style="margin-top: 20rpx"><text class="tag">{{cat.color}}</text><text class="tag">{{cat.nature}}</text><text class="tag">{{cat.neutered}}</text></view></view>
+    <view class="actions"><button class="{{favorite ? 'primary' : 'secondary'}}" bindtap="toggleFavorite">{{favorite ? '♥ 已关注' : '♡ 关注它'}}</button><button class="primary" bindtap="record">记录偶遇 ＋</button></view>
+    <view class="notice">演示档案 · 以下身份、健康及领养信息均为界面示例。</view>
+    <view class="section-head"><text class="section-title">它的小档案</text><text class="eyebrow">PROFILE</text></view>
+    <view class="panel detail-facts"><view><view class="muted">所在校区</view><view class="fact-value">{{cat.campus}}</view></view><view><view class="muted">常出没区域</view><view class="fact-value">{{cat.area}}</view></view><view><view class="muted">性别</view><view class="fact-value">{{cat.gender}}</view></view><view><view class="muted">领养状态 · 演示</view><view class="fact-value">{{cat.adopt ? '寻找一个家' : '校园生活中'}}</view></view></view>
+    <view class="panel"><view class="section-title">关于 {{cat.name}}</view><view class="body-copy" style="margin-top: 14rpx">{{cat.intro}}</view><view class="label">怎么认出它</view><view class="body-copy">{{cat.feature}}</view><view class="label">相处小提示</view><view class="body-copy">{{cat.guide}}</view></view>
+    <view class="section-head"><text class="section-title">大家与它的故事</text><text class="muted">{{communityPosts.length}} 篇公开帖子</text></view>
+    <view wx:if="{{!communityPosts.length}}" class="empty"><view>还没有人分享和它的相遇。</view><button class="secondary full" bindtap="record">写下你们的故事</button></view>
+    <view wx:for="{{communityPosts}}" wx:key="id" class="post-card post-click" data-id="{{item.id}}" bindtap="openPost" aria-role="button"><view class="row"><text class="comment-author">{{item.author.name}}</text><text class="tag">{{item.isDemo ? '演示帖子' : '公开 · 本机演示'}}</text></view><view class="post-text">{{item.note}}</view><image wx:if="{{item.photo}}" class="post-photo" src="{{item.photo}}" mode="aspectFill" /><view class="post-footer"><text>{{item.displayTime}}</text><text>一起讨论 {{item.replyCount}} ↗</text></view></view>
+    <view class="section-head"><text class="section-title">猫咪印象留言</text><text class="muted">{{comments.length}} 条</text></view>
+    <view class="notice">先听听猫友想说什么。标有「演示」的是示例；你写的留言仅保存在本机，接入云端后才能与大家分享。</view>
+    <view wx:if="{{!comments.length}}" class="empty"><view class="empty-symbol">♡</view><view>还没有人给 {{cat.name}} 留言</view><view class="muted">写下你和它的小故事，成为第一位留言的人吧。</view></view>
+    <view wx:for="{{comments}}" wx:key="id" class="comment-card">
+      <view class="row"><view class="row comment-identity"><view class="comment-avatar">喵</view><view><view class="comment-author">{{item.author}}</view><view class="timeline-time">{{item.displayTime}}</view></view></view><text class="tag">{{item.isLocal ? '我的 · 仅本机' : '演示'}}</text></view>
+      <view class="comment-content">{{item.content}}</view>
+      <view wx:if="{{item.isLocal}}" class="comment-footer"><button class="text-danger" data-id="{{item.id}}" bindtap="deleteComment" aria-label="删除我的这条留言">删除</button></view>
+    </view>
+    <view class="panel comment-composer"><view class="section-title">给 {{cat.name}} 留句话</view><view class="muted">聊聊性格、趣事，或一次温柔的相遇。</view>
+      <view class="label">怎么称呼你 <text class="muted">选填</text></view><input class="field" value="{{commentAuthor}}" maxlength="16" bindinput="editCommentAuthor" placeholder="昵称，默认显示为校园访客" />
+      <view class="label">你的留言</view><textarea class="field comment-input" value="{{commentText}}" maxlength="200" bindinput="editComment" placeholder="它有什么让你印象深刻的小故事？" /><view class="muted comment-counter">{{commentText.length}} / 200</view>
+      <button class="primary full" bindtap="postComment" disabled="{{commentSaving}}">{{commentSaving ? '正在保存…' : '发布留言 · 仅本机'}}</button><view class="muted comment-hint">友善交流，请勿填写个人联系方式或敏感信息。</view>
+    </view>
+    <view class="section-head"><text class="section-title">我与它的相遇</text><text class="muted">我的记录 {{records.length}}</text></view>
+    <view class="panel"><view class="timeline"><view class="timeline-time">演示记录 · {{cat.time}}</view><view class="body-copy">{{cat.seen}}</view></view><view wx:for="{{records}}" wx:key="id" class="timeline" data-id="{{item.id}}" bindtap="openPost" aria-role="button"><view class="timeline-time">{{item.displayTime}} · {{item.visibilityLabel}}</view><view class="body-copy">{{item.area}} · {{item.note}}</view><image wx:if="{{item.photo}}" class="record-photo" src="{{item.photo}}" mode="aspectFill" /></view></view>
+  </view>
+</view>

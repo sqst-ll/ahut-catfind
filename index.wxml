@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="row brand-row"><view class="brand"><view class="brand-mark">喵</view><text>认识校园猫朋友</text></view><text class="demo-label">前端体验版</text></view>
+  <view class="hero">
+    <view class="hero-circle"></view>
+    <view class="hero-copy"><view class="eyebrow">CAMPUS CAT JOURNAL</view><view class="hero-title"><view>每只猫，</view><view>都有它的故事。</view></view><view class="muted">认识它，也看看大家与它的相遇。</view><button class="hero-link" bindtap="openMap">去猫咪广场看看 ↗</button></view>
+    <image class="hero-cat" src="/assets/cats/orange.jpg" mode="aspectFill" />
+  </view>
+  <view class="stats"><view class="stat"><view class="stat-number">{{total}}</view><view class="stat-label">位演示猫朋友</view></view><view class="stat"><view class="stat-number">2</view><view class="stat-label">个演示校区</view></view><view class="stat"><view class="stat-number">{{adoptionTotal}}</view><view class="stat-label">只模拟待领养</view></view></view>
+  <view class="search"><text class="search-symbol">⌕</text><input value="{{query}}" placeholder="搜搜猫咪名字、花色或常驻地" bindinput="search" maxlength="40" /></view>
+  <view class="filters"><button wx:for="{{campuses}}" wx:key="*this" class="chip {{campus === item ? 'active' : ''}}" data-name="{{item}}" bindtap="selectCampus">{{item}}</button></view>
+  <view class="section-head"><view class="section-title">认识校园里的它们 <text class="muted">{{cats.length}}</text></view><picker range="{{colors}}" value="{{colorIndex}}" bindchange="selectColor"><view class="small-button">{{colors[colorIndex]}} ⌄</view></picker></view>
+  <view class="row" style="margin-bottom: 20rpx"><button class="switch-link" bindtap="toggleAdopt">{{adopt ? '● 只看待领养' : '○ 只看待领养'}}</button><button class="switch-link" bindtap="reset">重置筛选</button></view>
+  <view class="grid"><view class="cat-card" wx:for="{{cats}}" wx:key="id" data-id="{{item.id}}" bindtap="open" aria-role="button" aria-label="查看{{item.name}}的档案">
+    <view class="portrait {{item.tint}}"><text wx:if="{{item.adopt}}" class="portrait-label">寻找一个家 · 演示</text><image class="portrait-image" src="/assets/cats/{{item.icon}}.jpg" mode="aspectFill" /></view>
+    <view class="card-body"><view class="row"><text class="cat-name">{{item.name}}</text><text class="gender">{{item.gender}}</text></view><view class="cat-alias">{{item.alias}}</view><view><text class="tag">{{item.color}}</text><text class="tag">{{item.nature}}</text></view><view class="place">⌖ {{item.campus}} · {{item.area}}</view></view>
+  </view></view>
+  <view wx:if="{{!cats.length}}" class="empty"><view class="empty-symbol">⌕</view><view>还没有找到这位猫朋友</view><view class="muted">试试别的名字，或者放宽筛选条件。</view><button class="secondary full" bindtap="reset">查看所有猫咪</button></view>
+  <view class="footnote">演示猫咪与地标 · 一起慢慢完善真实的校园猫谱</view>
+</view>
